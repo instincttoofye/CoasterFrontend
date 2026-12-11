@@ -63,6 +63,7 @@ button {
   font-size: 28px;
   font-weight: 400;
   letter-spacing: -1px;
+  text-shadow: 0 0 8px #b78b6066;
 }
 
 .dashboard-header span {
@@ -70,6 +71,7 @@ button {
   font-size: 10px;
   letter-spacing: 2px;
   text-transform: uppercase;
+  text-shadow: 0 0 8px #000000;
 }
 
 /* Temperature gauge */
