@@ -1,34 +1,53 @@
 import { useState } from "react";
 import { useTemperature } from "./hooks/useTemperature";
 import TemperatureDisplay from "./components/TemperatureDisplay";
+import "./App.css";
 
 const App = () => {
     const { temperature, connected } = useTemperature();
     const [unit, setUnit] = useState("F");
 
     return (
-        <div>
-            <h1>Smart Coaster</h1>
-
-            <p>{connected ? "Connected" : "Disconnected"}</p>
-
-            <button onClick={() => setUnit(unit === "F" ? "C" : "F")}>
-                Switch to °{unit === "F" ? "C" : "F"}
-            </button>
-
-            <TemperatureDisplay
-                label="Object Temperature"
-                temperature={temperature?.objectTemp}
-                unit={unit}
-            />
-
-            <TemperatureDisplay
-                label="Ambient Temperature"
-                temperature={temperature?.ambientTemp}
-                unit={unit}
-            />
-        </div>
-    );
+      <main className="dashboard">
+          <header className="dashboard-header">
+              <h1>Smart Coaster</h1>
+              <span>Gong Fu Temperature Monitor</span>
+          </header>
+  
+          <TemperatureDisplay
+              label="Pitcher Temperature"
+              temperature={temperature?.objectTemp}
+              unit={unit}
+          />
+  
+          <div className={`connection-status ${
+              connected ? "connected" : "disconnected"
+          }`}>
+              <span className="status-dot" />
+              {connected ? "Coaster connected" : "Coaster disconnected"}
+          </div>
+  
+          <div className="unit-selector">
+              <button
+                  className={unit === "C" ? "active" : ""}
+                  onClick={() => setUnit("C")}
+              >
+                  °C
+              </button>
+  
+              <button
+                  className={unit === "F" ? "active" : ""}
+                  onClick={() => setUnit("F")}
+              >
+                  °F
+              </button>
+          </div>
+  
+          <footer className="dashboard-footer">
+              Live infrared temperature monitoring
+          </footer>
+      </main>
+  );
 };
 
 export default App;
